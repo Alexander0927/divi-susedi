@@ -1,0 +1,252 @@
+<!doctype html><html lang="bg"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Диви съседи</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f8f6ee;--ink:#183f33;--muted:#607368;--card:#fffef9;--line:#d8dfd3;--accent:#17583f;margin:0;background:var(--paper);color:var(--ink);font:16px/1.48 "Segoe UI",system-ui,sans-serif}body.dark{--paper:#10231f;--ink:#edf5e6;--muted:#b0c7bb;--card:#19332c;--line:#355047;--accent:#237151}main{max-width:950px;margin:auto;padding:20px clamp(16px,4vw,36px) 60px}header,.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header{margin-bottom:26px;flex-wrap:nowrap}strong{font:700 clamp(20px,4vw,27px) Georgia,serif}button,label.file,.btn{font:600 15px/1.3 inherit;font-family:inherit;font-weight:600;font-size:15px;cursor:pointer;background:var(--accent);color:white;padding:13px 18px;border:0;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;gap:8px}button:hover,.file:hover{filter:brightness(1.09)}button:disabled{opacity:.6;cursor:not-allowed}.soft,.icon{background:var(--card);border:1px solid var(--line);color:var(--ink)}.icon{width:42px;height:42px;border-radius:50%;padding:0;font-size:23px}.push{margin-left:auto}svg{display:block}.banner{position:relative;overflow:hidden;border-radius:26px;background:#dfead4;color:#153e30;min-height:256px;display:flex;align-items:center}.banner svg{position:absolute;height:100%;right:0;bottom:0}.copy{position:relative;padding:32px;max-width:55%}h1,h2,h3{font-family:Georgia,serif;line-height:1.13;margin:0 0 14px}h1{font-size:clamp(34px,5vw,51px);letter-spacing:-1.4px}h2{font-size:28px}h3{font-size:23px}small,.muted{color:var(--muted)}.tag{font-size:12px;letter-spacing:1.6px;font-weight:750;margin-bottom:12px}.bar{margin:30px 0 17px}.bar h2{margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(260px,100%),1fr));gap:16px}.card,dialog{background:var(--card);border:1px solid var(--line);border-radius:22px;color:var(--ink);padding:21px;overflow-wrap:anywhere}.card img,.photo{width:100%;max-height:46vh;object-fit:contain;border-radius:14px;margin-bottom:14px}.card img{height:184px;object-fit:cover}.empty{text-align:center;padding:36px 20px;border:1px dashed var(--line);border-radius:22px}.empty svg{margin:0 auto 15px}.empty p{margin:6px auto;max-width:390px}.card h3{margin:8px 0}dialog{width:min(94%,530px);max-height:92dvh;padding:24px}dialog::backdrop{background:#061e19a8}dialog h2{margin:0}.section{border-top:1px solid var(--line);padding-top:16px;margin-top:18px}input:not([type=checkbox]){width:100%;font:inherit;padding:12px;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:6px 0 14px}input[type=checkbox]{width:24px;height:24px;accent-color:var(--accent)}p{margin:12px 0}a{color:inherit}[hidden],#notice:empty{display:none!important}.warning{color:#bb5528}.dark .warning{color:#ffc49c}#notice{padding:14px;background:var(--card);border-radius:15px;margin-top:14px}
+@media(max-width:680px){.banner{min-height:338px;align-items:flex-start}.banner svg{height:70%;right:-18px}.copy{max-width:100%;padding:22px}.copy h1{max-width:275px}.copy button{padding:12px}.tag{margin-bottom:8px}.bar h2{font-size:23px}header{gap:7px;margin-bottom:16px}header .icon{width:36px;height:36px}dialog{padding:18px}}
+.pref{display:flex;align-items:center;justify-content:space-between;padding:15px 0;gap:12px;border-bottom:1px solid var(--line)}.pref select{font:inherit;background:var(--paper);color:var(--ink);padding:9px;border-radius:10px;border:1px solid var(--line)}.pref input[type=checkbox]{appearance:none;display:grid;align-items:center;width:48px;height:28px;background:#87948e;border-radius:20px;cursor:pointer;padding:3px}.pref input:checked{background:#228458}.pref input:before{content:"";background:white;border-radius:50%;width:22px;height:22px}.pref input:checked:before{transform:translateX(20px)}.match{position:relative;display:flex;justify-content:space-between;gap:8px;font-size:15px;margin:12px 0;padding-bottom:7px;border-bottom:3px solid var(--line)}.match i{position:absolute;height:3px;bottom:-3px;background:#48a978;border-radius:4px}#correct,#fix{margin:12px 0}#correctBox{padding-bottom:18px}button:disabled{opacity:.55}</style>
+<main><header><svg width="32" height="34" viewBox="0 0 32 34" fill="currentColor"><ellipse cx="5" cy="14" rx="4" ry="5"/><ellipse cx="12" cy="7" rx="4" ry="6"/><ellipse cx="22" cy="8" rx="4" ry="6"/><ellipse cx="28" cy="16" rx="3.5" ry="5"/><path d="M5 27Q16 4 27 27Q29 36 17 31Q3 35 5 27"/></svg><strong>Диви съседи</strong><button class="icon push" id="settings" aria-label="Настройки">⚙</button></header>
+<section class="banner">
+<svg viewBox="0 0 510 290" aria-hidden="true">
+<defs><g id="tree"><path d="M0 0L-19 42H-11L-28 73H-16L-34 105H34L16 73H28L11 42H19Z"/><rect x="-3" y="95" width="6" height="29"/></g><linearGradient id="tail"><stop stop-color="#b54320"/><stop offset="1" stop-color="#ed7c34"/></linearGradient></defs>
+<circle cx="358" cy="103" r="73" fill="#ffce78"/><path fill="#afc7a2" d="M0 290Q73 174 205 156T510 78V290"/><path fill="#83a98e" d="M0 290Q140 147 281 173T510 115V290"/>
+<g fill="#4d806a"><use href="#tree" x="445" y="84"/><use href="#tree" x="485" y="48"/><use href="#tree" transform="translate(205 124) scale(.7)"/></g>
+<path d="M0 290Q162 209 304 220T510 165V290" fill="#315f4c"/>
+<g stroke="#305747" stroke-width="3" fill="none" stroke-linecap="round"><path d="M233 73q9 -4 15 4q4 -10 14 -10M273 51q6 -3 10 3q4 -7 10 -7"/></g>
+<path fill="#c75323" d="M275 251Q265 204 316 179L342 136 389 145Q413 201 377 251Z"/>
+<path fill="#fff1ce" d="M335 159Q364 183 361 226L382 209 396 158Z"/>
+<path fill="#552f25" d="M354 203L371 237 386 242 387 250H360ZM384 204L390 238 404 244 403 250H381Z"/>
+<path fill="#ec722f" d="M332 159L306 96 348 116 376 113 402 81 400 139 425 150 389 176 360 178Z"/>
+<path fill="#613329" d="M319 111L333 140 343 123ZM384 116L394 100 393 125Z"/>
+<path fill="#fff1ce" d="M324 141Q355 144 370 163L423 150Q375 210 324 141"/>
+<path fill="#223c33" d="M414 148L430 148 423 157Z"/><circle cx="381" cy="137" r="4" fill="#253b2d"/>
+<path fill="url(#tail)" d="M349 248C269 291 171 240 173 161Q194 193 251 197Q304 200 349 248"/>
+<path fill="#fff3d9" d="M173 161Q197 195 248 197L228 205 242 213 213 219 218 235Q173 212 173 161"/>
+<path fill="#1e493b" d="M0 290Q133 255 290 262T510 210V290"/><g stroke="#a9c797" stroke-width="4" fill="none" stroke-linecap="round"><path d="M144 276l-7 -40m6 22l13 -13m-15 6l-13 -8M453 251l7 -41m-5 25l-11 -15m12 6l15 -10"/></g></svg>
+<div class="copy"><div class="tag">ПОЛЕВИ ДНЕВНИК</div><h1>Кого срещна днес?</h1><button id="add">＋ Нов запис</button></div></section>
+<div id="notice"></div><div class="row bar"><h2>Моите наблюдения</h2><span class="push muted" id="count"></span></div><div id="list" class="grid"></div>
+</main>
+<dialog id="modal"><div class="row"><h2 id="title"></h2><button class="icon push" id="close" aria-label="Затвори">×</button></div><div id="content"></div></dialog>
+<style>
+#lens{position:fixed;inset:0;background:#081411;color:white;display:flex;flex-direction:column;z-index:10;padding:14px 0 env(safe-area-inset-bottom);gap:10px}#lens .row{padding:0 16px;justify-content:center}#liveBox{position:relative;flex:1;min-height:0;display:grid;place-items:center;overflow:hidden}#cropBox{overflow:hidden;max-width:100%;max-height:100%}#live{display:block;width:100%;height:100%;transform-origin:top left;cursor:crosshair;touch-action:manipulation}#ring{position:fixed;width:62px;height:62px;border:2px solid #ffdc72;border-radius:16px;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 4px #000}#focusStatus{text-align:center;font-size:14px;margin:0 16px}#lens input{width:auto;flex:1;margin:0;padding:0;accent-color:#95d589}#lens button{background:#275740}#lens #take{background:#ddf7ce;color:#163f2e;margin:4px 16px 16px}#lens #factor{min-width:45px}
+</style>
+<section hidden id="lens"><div class="row"><button id="leaveLens">Назад</button><b>Камера</b><button id="af" hidden>Автофокус</button></div><div id="liveBox"><div id="cropBox"><video id="live" playsinline muted></video></div><div id="ring" hidden></div></div><p id="focusStatus"></p><label class="row" id="manualRow" hidden>Фокус<input type="range" id="manual"></label><label class="row">Увеличение<input type="range" id="magnify" min="1" max="4" step=".1"><output id="factor"></output></label><button id="take">Снимай</button></section>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), modal=$('modal'), content=$('content'),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+let state={},draft,db,entries=[];
+let lang=localStorage.lang==='en'?'en':'bg';
+const translations={"Диви съседи":"Wild Neighbours","Настройки":"Settings","Тъмен режим":"Dark mode","Език":"Language","ПОЛЕВИ ДНЕВНИК":"FIELD JOURNAL","ЛИЧЕН ДНЕВНИК":"PRIVATE JOURNAL","Кого срещна днес?":"Who did you spot today?","＋ Нов запис":"＋ New entry","Моите наблюдения":"My sightings","Затвори":"Close","Назад":"Back","Камера":"Camera","Автофокус":"Autofocus","Фокус":"Focus","Увеличение":"Zoom","Снимай":"Take photo","Няма достъп до паметта на браузъра.":"Browser storage is unavailable.","1 запис":"1 entry"," записа":" entries","Снимка":"Photo","Без определен вид":"Unidentified","Подробности ↗":"Details","Дневникът е празен":"Your journal is empty","Започни с птица на прозореца или с котката от съседния двор.":"Start with a bird outside your window or the cat next door.","Паметта не е достъпна.":"Storage is unavailable.","Записът не е запазен. Провери свободното място.":"Could not save your entry. Check available storage.","Порода: ":"Breed: ","Увереност: ":"Confidence: ","Възможен риск":"Potential risk","Пази дистанция. Оценката е приблизителна.":"Keep your distance. This is only an estimate.","От Уикипедия":"From Wikipedia","Статия и автори ↗":"Article and authors","Редактирай":"Edit","Изтрий":"Delete","Да изтрия ли записа?":"Delete this entry?","Моят дневник":"My journal","Записите се пазят в този браузър за текущия адрес. При смяна на устройството или адреса се отваря отделен дневник.":"Entries are saved in this browser for this web address. Other devices and addresses have separate journals.","Включено.":"Enabled.","Изключено до потвърждение на платения план.":"Disabled until the paid plan is confirmed.","Няма връзка със сървъра.":"Cannot reach the server.","Неуспешно разпознаване. Опитай пак.":"Identification failed. Try again.","Наблюдение":"Sighting","Снимай от безопасно разстояние. ":"Take photos from a safe distance. ","Снимките и бележките остават в този браузър.":"Photos and notes stay in this browser.","Системна камера":"Device camera","Галерия":"Gallery","Име на записа":"Entry name","Например Лисица в парка":"For example, Fox in the park","Бележки":"Notes","Къде го видя?":"Where did you see it?","Запази в дневника":"Save to journal","Снимката не се отваря.":"Cannot open this photo.","Разпознавам…":"Identifying…","Отваряне на задната камера…":"Opening rear camera…","Автофокус. ":"Autofocus. ","Фокусът се управлява от телефона. ":"Your phone controls focus. ","Докосни обекта за фокус.":"Tap the subject to focus.","Отдръпни се и увеличи кадъра.":"Step back and zoom in.","Ръчен фокус":"Manual focus","Ръчният фокус не е достъпен.":"Manual focus is unavailable.","Зададена е точка за фокус.":"Focus point set.","Точковият фокус не е потвърден. Увеличи около избраната точка.":"Focus point unconfirmed. Zoom in around the selected point.","Няма достъп до задната камера. Провери разрешенията или избери „Системна камера“.":"Rear camera unavailable. Check permissions or choose Device camera.","Не се вижда ясно животно. Опитай с по-близък кадър.":"No clear animal detected. Try a closer photo.","Невалидна снимка.":"Invalid photo.","Твърде много заявки. Опитай отново след минута.":"Too many requests. Try again in a minute."};
+const tr=k=>lang==='en'?(translations[k]||k):k;
+function theme(d){document.body.classList.toggle('dark',d);localStorage.theme=d?'1':'0'}
+theme(localStorage.theme==='1');
+const labels=[];
+for(const root of [document.querySelector('main'),$('close'),$('lens')]){
+ const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);while(walker.nextNode()){const node=walker.currentNode,txt=node.data.trim();if(translations[txt])labels.push(()=>node.data=tr(txt))}
+}
+function translatePage(){document.documentElement.lang=lang;document.title=tr('Диви съседи');$('settings').ariaLabel=tr('Настройки');$('close').ariaLabel=tr('Затвори');labels.forEach(fn=>fn())}
+translatePage();
+function show(title,html){$('title').textContent=title;content.innerHTML=html;if(!modal.open)modal.showModal();modal.scrollTop=0;
+ if($('language')){
+ $('theme').checked=localStorage.theme==='1';$('theme').onchange=e=>theme(e.target.checked);
+ $('language').value=lang;$('language').onchange=e=>{lang=localStorage.lang=e.target.value;translatePage();if(db)refresh();$('settings').click()}
+ }
+}
+$('close').onclick=()=>modal.close();
+const request=indexedDB.open('wild-neighbours',1);
+request.onupgradeneeded=()=>request.result.createObjectStore('journal',{keyPath:'id'});
+request.onsuccess=()=>{db=request.result;refresh()};
+request.onerror=()=>$('notice').textContent=tr("Няма достъп до паметта на браузъра.");
+function refresh(){
+ const all=db.transaction('journal').objectStore('journal').getAll();
+ all.onsuccess=()=>{
+ entries=all.result.sort((a,b)=>b.id-a.id);
+ $('count').textContent=entries.length===1?tr("1 запис"):entries.length+tr(" записа");
+ $('list').innerHTML=entries.map((e,i)=>`<article class="card">${e.photo?'<img alt="' + tr("Снимка") + '" src="'+e.photo+'">':''}<small>${new Date(e.id).toLocaleDateString((lang==='en'?'en-GB':'bg-BG'),{dateStyle:'long'})}</small><h3>${esc(entryTitle(e))}</h3><p>${esc(localized(e.info)?.species||e.notes||tr("Без определен вид"))}</p><button class="soft" onclick="details(${i})">${tr("Подробности ↗")}</button></article>`).join('')||`<div class="empty"><svg width="54" height="47" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7Q15 4 27 11Q39 4 50 7V39Q37 36 27 42Q16 36 4 39ZM27 11V42M10 15L21 18M10 21L21 24M34 19L44 16M34 25L44 22"/></svg><h3>${tr("Дневникът е празен")}</h3><p class="muted">${tr("Започни с птица на прозореца или с котката от съседния двор.")}</p></div>`
+ }}
+function write(e,remove=false){
+ if(!db)return alert(tr("Паметта не е достъпна."));
+ const tx=db.transaction('journal','readwrite'),store=tx.objectStore('journal');
+ remove?store.delete(e.id):store.put(e);
+ tx.oncomplete=()=>{modal.close();refresh()};tx.onabort=()=>alert(tr("Записът не е запазен. Провери свободното място."))
+}
+const groups=[[0,6,'Риба'],[7,24,'Птица'],[25,29,'Земноводно'],[30,37,'Костенурка'],[38,48,'Гущер'],[49,50,'Крокодил'],[51,51,'Динозавър'],[52,68,'Змия'],[69,77,'Паякообразно'],[78,79,'Многоножка или кърлеж'],[80,100,'Птица'],[101,101,'Слон'],[102,106,'Бозайник'],[107,126,'Безгръбначно'],[127,128,'Щъркел'],[129,146,'Птица'],[147,150,'Морски бозайник'],[151,268,'Куче'],[269,275,'Диво куче или вълк'],[276,276,'Хиена'],[277,280,'Лисица'],[281,285,'Домашна котка'],[286,293,'Дива котка'],[294,297,'Мечка'],[298,299,'Мангустоподобно'],[300,320,'Насекомо'],[321,326,'Пеперуда'],[327,329,'Морско животно'],[330,332,'Заек'],[333,338,'Гризач'],[339,339,'Кон'],[340,364,'Бозайник'],[365,384,'Примат'],[385,386,'Слон'],[387,388,'Панда'],[389,397,'Риба']];
+const english='Fish|Bird|Amphibian|Turtle|Lizard|Crocodile|Dinosaur|Snake|Arachnid|Centipede or tick|Bird|Elephant|Mammal|Invertebrate|Stork|Bird|Marine mammal|Dog|Wild dog or wolf|Hyena|Fox|Domestic cat|Wild cat|Bear|Mongoose family|Insect|Butterfly|Marine animal|Rabbit or hare|Rodent|Horse|Mammal|Primate|Elephant|Panda|Fish'.split('|');
+const breeds=[["Siamese","Сиамска котка","Blue eyes, a slim body and darker ears, face, feet and tail.","Сини очи, стройно тяло и по-тъмни уши, муцуна, лапи и опашка."],["Birman","Свещена бирманска котка","A silky coat with darker points and distinctive white paws.","Копринена козина с тъмни краища и характерни бели лапи."],["Shiba Inu","Шиба ину","Small upright ears, a dense coat and a tail curled over the back.","Малки изправени уши, гъста козина и завита над гърба опашка."],["Staffordshire Bull Terrier","Стафордширски бултериер","Compact and muscular with a broad head and smooth coat.","Компактно и мускулесто куче с широка глава и гладка козина."],["Basset Hound","Басет","Long ears and a low, elongated body on short legs.","Дълги уши, издължено тяло и къси крака."],["Bombay","Бомбайска котка","A glossy black coat and round eyes in shades of gold or copper.","Лъскава черна козина и кръгли златисти или медни очи."],["Japanese Chin","Японски хин","A small dog with a short muzzle and a plumed tail.","Дребно куче с къса муцуна и опашка с дълги косми."],["Chihuahua","Чихуахуа","Very small, with large upright ears and a rounded head.","Много дребно куче с големи изправени уши и заоблена глава."],["German Shorthaired Pointer","Немски късокосмест птичар","An athletic build, hanging ears and often a speckled coat.","Атлетично тяло, клепнали уши и често петниста козина."],["Pomeranian","Померан","A small spitz with a thick ruff and a tail carried high.","Дребен шпиц с пухкава грива и високо вдигната опашка."],["Beagle","Бигъл","A compact hound with soft hanging ears and often a white tail tip.","Компактно гонче с меки клепнали уши и често бял връх на опашката."],["English Cocker Spaniel","Английски кокер шпаньол","Long silky ears and feathering on the legs and chest.","Дълги копринени уши и по-дълга козина по краката и гърдите."],["American Pit Bull Terrier","Американски питбул териер","Short coat and athletic frame. Several terrier breeds look similar.","Къса козина и атлетично тяло. Прилича на няколко други породи териери."],["Ragdoll","Рагдол","Blue eyes, a soft semi-long coat and a full tail. Some have a white inverted V on the face.","Сини очи, мека полудълга козина и пухкава опашка. При някои се вижда бяло обърнато V на муцуната."],["Persian","Персийска котка","A round head, short muzzle and very long, dense coat.","Кръгла глава, къса муцуна и много дълга, гъста козина."],["Egyptian Mau","Египетска мау","Spotted short coat with dark markings around the eyes.","Къса петниста козина с тъмни линии около очите."],["Miniature Pinscher","Мини пинчер","A small, lean dog with a sleek coat and high-stepping gait.","Дребно стройно куче с гладка козина и висока крачка."],["Sphynx","Сфинкс","Large ears and exposed wrinkled skin, sometimes covered in fine down.","Големи уши и набръчкана кожа, понякога с фин мъх."],["Maine Coon","Мейн кун","Large frame, a long bushy tail and often tufted ears.","Едро тяло, дълга пухкава опашка и често снопчета косми по ушите."],["Keeshond","Кеесхонд","Thick grey coat with dark lines resembling spectacles around the eyes.","Гъста сива козина и тъмни линии като очила около очите."],["Yorkshire Terrier","Йоркширски териер","A tiny terrier with silky hair, often steel blue and tan.","Миниатюрен териер с копринена козина, често стоманеносива и златиста."],["Havanese","Хаванска болонка","A small companion dog with a soft wavy coat and curled tail.","Дребно куче с мека вълниста козина и завита опашка."],["Leonberger","Леонбергер","A very large dog with a dark facial mask and a thick mane.","Много едро куче с тъмна маска на муцуната и гъста грива."],["Soft Coated Wheaten Terrier","Пшеничен териер","A soft, wavy wheat-coloured coat and a bearded muzzle.","Мека вълниста козина с цвят на пшеница и брада на муцуната."],["American Bulldog","Американски булдог","A broad chest, strong head and short coat, often mostly white.","Широк гръден кош, масивна глава и къса, често предимно бяла козина."],["English Setter","Английски сетер","A silky coat with small coloured flecks and a feathered tail.","Копринена козина с дребни цветни петна и дълги косми по опашката."],["Boxer","Боксер","A square muzzle, muscular body and short coat.","Квадратна муцуна, мускулесто тяло и къса козина."],["Newfoundland","Нюфаундленд","A large, heavy dog with a broad head and dense double coat.","Едро тежко куче с широка глава и гъста двуслойна козина."],["Bengal","Бенгалска котка","An athletic cat with a spotted, rosetted or marbled coat.","Атлетична котка с петна, розетки или мраморна шарка."],["Samoyed","Самоед","A thick pale coat, upright ears and slightly upturned mouth corners.","Гъста светла козина, изправени уши и леко повдигнати ъгълчета на устата."],["British Shorthair","Британска късокосместа котка","Round cheeks, a sturdy body and dense plush fur.","Кръгли бузи, набито тяло и гъста плюшена козина."],["Great Pyrenees","Пиренейско планинско куче","A large mountain dog with a thick, mostly white coat.","Едро планинско куче с гъста, предимно бяла козина."],["Abyssinian","Абисинска котка","A slim cat with large ears and bands of colour on each hair.","Стройна котка с големи уши и ивици от различни цветове по космите."],["Pug","Мопс","A short muzzle, wrinkled forehead and tightly curled tail.","Къса муцуна, набръчкано чело и плътно завита опашка."],["Saint Bernard","Санбернар","A very large dog with a broad head and white and reddish markings.","Много едро куче с широка глава и бели и червеникави петна."],["Russian Blue","Руска синя котка","Short blue-grey fur with a silvery sheen and typically green adult eyes.","Къса синьо-сива козина със сребрист блясък и обикновено зелени очи при възрастните."],["Scottish Terrier","Шотландски териер","Short legs, upright pointed ears and a distinctive beard.","Къси крака, изправени заострени уши и характерна брада."]];
+const T=(bg,en)=>lang==='en'?en:bg;
+const catIds=new Set([0,1,5,13,14,15,17,18,28,30,32,35]);
+const petKind=i=>catIds.has(i)?21:17;
+const pct=v=>v<.001?'&lt;0.1%':(v*100).toFixed(1)+'%';
+const breedName=i=>breeds[i]?.[lang==='en'?0:1];
+const groupName=i=>lang==='en'?english[i]:groups[i]?.[2];
+function localized(a){
+ if(!a?.v2)return a?.versions?.[lang]||a;
+ const species=a.custom|| (a.group==null?T('Неясен вид','Unable to identify'):groupName(a.group));
+ return {species,breed:a.breedText||breedName(a.breed)}
+}
+function entryTitle(e){return e.autoName?localized(e.info)?.breed||localized(e.info)?.species||e.name:e.name}
+function info(a){
+ if(!a)return '';
+ const {breed,species}=localized(a);
+ let why=a.failed?T('Моделът за породи не се зареди. Опитай пак с добра връзка.','Breed model unavailable. Retry with a good connection.'):a.conflict?T('Моделите не са съгласни за вида. Провери предположенията.','The models disagree on species. Check the suggestions.'):a.group==null?T('Опитай с по-ясна снимка или въведи вида.','Try a clearer photo or enter the species.'):a.petChecked&&!breed?T('Породата остава неясна.','Breed uncertain.'):'';
+ const resultList=(rows,label,isBreed)=>!rows?.length?'':'<p><b>'+label+'</b></p>'+rows.map(([i,v])=>'<div class="match"><span>'+esc(isBreed?breedName(i):groupName(i))+'</span><b>'+pct(v)+'</b><i style="width:'+Math.min(100,v*100)+'%"></i></div>').join('');
+ const desc=breeds[a.breed]?.[lang==='en'?2:3];
+ return '<div class="section"><small>'+ (a.manual?T('Твоя корекция','Your correction'):T('Предположение','Possible match'))+'</small><h3>'+esc(species)+'</h3>'+(breed?'<b>'+tr('Порода: ')+esc(breed)+'</b>':'')+(desc?'<p>'+esc(desc)+'</p>':'')+(why&&!a.manual?'<p class="muted">'+why+'</p>':'')+
+ (a.manual?'<details><summary>'+T('Първоначални резултати','Original scores')+'</summary>':'')+
+ resultList(a.ranks,T('Вид или група','Animal group'),false)+resultList(a.candidates,T('Възможни породи','Breed suggestions'),true)+
+ (a.ranks?'<small>'+T('Процентите са оценки на отделните модели, а не гаранция. Моделът за породи познава само 37 породи котки и кучета.','Scores come from separate models and are not guarantees. Only 37 cat and dog breeds are supported.')+'</small>':'')+(a.manual?'</details>':'')+
+ (a.group!=null||a.custom||!a.v2?'<p><a target="_blank" rel="noopener noreferrer" href="https://'+lang+'.wikipedia.org/wiki/Special:Search?search='+encodeURIComponent(breed||species)+'">'+T('Търси в Уикипедия','Search Wikipedia')+'</a></p>':'')+'</div>'
+}
+function correction(e,saveNow){
+ const a=e.info||{},current=localized(a)||{};
+ const prev=$('correctBox');if(prev)prev.remove();
+ const box=document.createElement('div');box.id='correctBox';box.className='section';
+ box.innerHTML='<h3>'+T('Корекция','Correct identification')+'</h3><label>'+T('Вид','Species')+'<input id="speciesEdit" value="'+esc(a.v2&&a.group==null&&!a.custom?'':current.species)+'"></label><label>'+T('Порода (по избор)','Breed (optional)')+'<input list="breeds" id="breedEdit" value="'+esc(current.breed)+'"></label><datalist id="breeds">'+breeds.map((_,i)=>'<option value="'+esc(breedName(i))+'"></option>').join('')+'</datalist><button id="applyFix">'+(saveNow?T('Запази корекцията','Save correction'):T('Приложи','Apply'))+'</button>';
+ content.append(box);box.scrollIntoView({block:'end'});
+ $('speciesEdit').oninput=()=>$('breedEdit').value='';
+ $('applyFix').onclick=()=>{
+ const species=$('speciesEdit').value.trim(),breedText=$('breedEdit').value.trim();
+ const match=breedText?breeds.findIndex(row=>row.slice(0,2).some(k=>k.toLowerCase()===breedText.toLowerCase())):-1;
+ if(!species&&match<0){$('speciesEdit').focus();return}
+ const group=match>=0?petKind(match):groups.findIndex((g,i)=>[g[2],english[i]].some(n=>n.toLowerCase()===species.toLowerCase()));
+ e.info={v2:true,manual:true,group:group>=0?group:null,custom:group<0?species:'',breed:match>=0?match:null,breedText:match<0?breedText:'',ranks:a.ranks,candidates:a.candidates};
+ if(e.autoName||!e.name){e.autoName=true;e.name=entryTitle(e)}
+ if(saveNow)write(e);else editor()
+ }
+}
+let running=false;
+function infer(im){
+ return new Promise((resolve,reject)=>{
+ const ctx=canvas(224,224).getContext('2d');ctx.drawImage(im,0,0,224,224);
+ const pixels=new Uint8Array(ctx.getImageData(0,0,224,224).data.buffer);
+ const worker=new Worker('recognition.js');
+ function stop(){clearTimeout(timer);worker.terminate()}
+ function error(){stop();reject(Error(T('Разпознаването не завърши. Опитай отново или въведи вида.','Identification failed. Try again or enter the species manually.')))}
+ const timer=setTimeout(error,180000);
+ worker.onerror=error;
+ worker.onmessage=({data})=>{
+ if(data.progress){if($('identify')?.disabled)$('identify').textContent=T('Модел за породи','Breed model')+' · '+data.progress+'%';return}
+ if(data.error){error();return}
+ stop();resolve(data)
+ };
+ worker.postMessage({pixels},[pixels.buffer])
+ })
+}
+async function analyze(im){
+ if(running)throw Error(T('Изчакай предишния резултат.','Please wait for the previous scan.'));
+ running=true;try{return classify(await infer(im))}finally{running=false}
+}
+function classify({general,pets,failed}){
+ const scores=new Map();
+ groups.forEach(([l,r,bg],i)=>{if(l===51)return;const id=groups.findIndex(g=>g[2]===bg);scores.set(id,(scores.get(id)||0)+general.slice(l,r+1).reduce((a,b)=>a+b,0))});
+ const sort=arr=>arr.sort((a,b)=>b[1]-a[1]).slice(0,3);
+ const ranks=sort([...scores]),[id,score]=ranks[0];
+ const other=Math.max(...general.slice(398),general[51]);
+ const isPet=id===21||id===17;
+ const base=score>=.32&&score>other&&score>=ranks[1][1]*1.45;
+ let group=base?id:null,breed=null,conflict=false,candidates;
+ if(pets){
+ const top=sort(pets.map((p,i)=>[i,p]));
+ const cat=pets.reduce((a,p,i)=>a+(catIds.has(i)?p:0),0);
+ const kind=cat>.5?21:17;
+ if(isPet||scores.get(kind)>.05||id===28){
+ candidates=top;conflict=id!==kind;
+ if(conflict||Math.max(cat,1-cat)<.75)group=null;
+ if(group===kind&&petKind(top[0][0])===kind&&top[0][1]>.8&&top[0][1]>top[1][1]*2)breed=top[0][0]
+ }
+ }
+ if(failed&&(isPet||id===28))group=null;
+ if(id===28&&score<.7)group=null;
+ return {v2:true,group,breed,conflict,candidates,ranks,petChecked:!!candidates,failed}
+}
+
+function details(i){const e=entries[i];show(entryTitle(e),`<p>${new Date(e.id).toLocaleString((lang==='en'?'en-GB':'bg-BG'))}</p>${e.photo?'<img class="photo" src="'+e.photo+'">':''}${esc(e.notes)}${info(e.info)}<div class="row section"><button id="fix" class="soft">${T("Коригирай","Correct")}</button><button id="edit">${tr("Редактирай")}</button><button class="soft" id="del">${tr("Изтрий")}</button></div>`);$('fix').onclick=()=>correction({...e},true);$('edit').onclick=()=>{draft={...e};editor()};$('del').onclick=()=>{if(confirm(tr("Да изтрия ли записа?")))write(e,true)}}
+$('settings').onclick=()=>{
+ show(tr("Настройки"),`<label class="pref">${tr("Език")}<select id="language"><option value="bg">Български</option><option value="en">English</option></select></label><label class="pref">${tr("Тъмен режим")}<input type="checkbox" role="switch" id="theme"></label><div class="section"><b>${tr("Моят дневник")}</b><p>${tr("Записите се пазят в този браузър за текущия адрес. При смяна на устройството или адреса се отваря отделен дневник.")}</p></div>
+ <div class="section">MobileNet + <a target="_blank" rel="noopener" href="https://huggingface.co/shreydan/vit-base-oxford-iiit-pets">Oxford-IIIT Pets ViT</a> · TensorFlow.js · <a href="NOTICE.txt" target="_blank">Credits</a> · <a href="LICENSE.txt" target="_blank">Apache 2.0</a></div>`);
+};
+function canvas(w,h){const c=document.createElement('canvas');c.width=w;c.height=h;return c}
+function compact(src,size){const k=Math.min(1,size/Math.max(src.width,src.height)),c=canvas(Math.round(src.width*k),Math.round(src.height*k));c.getContext('2d').drawImage(src,0,0,c.width,c.height);return c}
+async function decode(url){const img=new Image();img.src=url;await img.decode();return img}
+$('add').onclick=()=>{draft={id:Date.now(),name:'',notes:''};if(navigator.mediaDevices?.getUserMedia&&matchMedia('(pointer:coarse)').matches)openCamera();else editor()};
+function editor(error=''){
+ show(tr("Наблюдение"),`<p class="muted">${tr("Снимай от безопасно разстояние. ")}${lang==='en'?'Centre the animal. Photos stay on your device. The breed model downloads about 89 MB on first use.':'Центрирай животното. Снимките остават на устройството. При първо разпознаване на порода се изтеглят около 89 МБ.'}</p><div class="row"><button id="near">${tr("Камера")}</button><label class="file soft">${tr("Системна камера")}<input hidden type="file" id="camera" accept="image/*" capture="environment"></label><label class="file soft">${tr("Галерия")}<input hidden type="file" id="file" accept="image/*"></label></div><p class="warning" id="err">${esc(error)}</p>${draft.photo?'<img class="photo" id="preview" alt="' + tr("Наблюдение") + '">' :''}<button id="identify" style="width:100%" ${draft.photo?'':'disabled'}>${lang==='en'?'Identify animal':'Разпознай животното'}</button>${draft.photo?'':'<p class="muted">'+(lang==='en'?'Take or choose a photo first.':'Първо снимай или избери снимка.')+'</p>'}<div id="results">${info(draft.info)}</div><button class="soft" id="correct">${T("Коригирай вида или породата","Correct species or breed")}</button><p></p><label>${tr("Име на записа")}<input id="name" placeholder="${tr("Например Лисица в парка")}" value="${esc(entryTitle(draft))}"></label><label>${tr("Бележки")}<input id="notes" placeholder="${tr("Къде го видя?")}" value="${esc(draft.notes)}"></label><button id="save">${tr("Запази в дневника")}</button>`);
+ const entry=draft;
+ $('name').oninput=e=>{entry.autoName=false;entry.name=e.target.value};$('notes').oninput=e=>entry.notes=e.target.value;
+ $('save').onclick=()=>write({...entry,name:entry.name.trim()||localized(entry.info)?.species||tr("Наблюдение")});
+ $('camera').onchange=$('file').onchange=async e=>{try{const img=await createImageBitmap(e.target.files[0]);entry.photo=compact(img,1440).toDataURL('image/jpeg',.9);img.close();entry.info=null;if(entry.autoName){entry.name='';entry.autoName=false}editor()}catch{$('err').textContent=tr("Снимката не се отваря.")}};
+ $('correct').onclick=()=>correction(entry,false);if(entry.photo){
+ $('preview').src=entry.photo;
+ if($('identify'))$('identify').onclick=async e=>{e.target.disabled=true;e.target.textContent=tr("Разпознавам…");const photo=entry.photo;try{const a=await analyze(await decode(photo));if(entry===draft&&photo===entry.photo&&modal.open){entry.info=a;if(!entry.name||entry.autoName){entry.autoName=true;entry.name=entryTitle(entry)}editor();content.querySelector(".section")?.scrollIntoView({block:"nearest"})}}catch(err){if(entry===draft&&modal.open)editor(err.message)}}
+ }
+ $('near').onclick=openCamera
+}
+let stopLens=null;
+async function openCamera(){
+ if(stopLens)return;
+ if(modal.open)modal.close();
+ const root=$('lens'),v=$('live'),note=$('focusStatus'),zoom=$('magnify'),ring=$('ring'),take=$('take');
+ let track,stream,closed=false,caps={},cx=.5,cy=.5,timer;
+ root.hidden=false;ring.hidden=true;take.disabled=true;zoom.value=1;v.style.transform='none';note.textContent=tr("Отваряне на задната камера…");
+ $('manualRow').hidden=true;$('af').hidden=true;
+ function stop(){
+ if(closed)return;closed=true;clearTimeout(timer);stream?.getTracks().forEach(t=>t.stop());v.srcObject=null;root.hidden=true;stopLens=null;window.removeEventListener('pagehide',stop)
+ }
+ stopLens=stop;window.addEventListener('pagehide',stop);
+ $('leaveLens').onclick=()=>{stop();editor()};
+ const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
+ function crop(){
+ const z=+zoom.value;
+ const x=clamp(cx-.5/z,0,1-1/z),y=clamp(cy-.5/z,0,1-1/z);
+ return {x,y,z}
+ }
+ function update(){
+ const {x,y,z}=crop();v.style.transform='scale('+z+') translate('+(-x*100)+'%,'+(-y*100)+'%)';$('factor').textContent=z.toFixed(1)+'×'
+ }
+ zoom.oninput=update;update();
+ try{
+ stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{exact:'environment'},width:{ideal:1920},height:{ideal:1440}},audio:false});
+ if(closed){stream.getTracks().forEach(t=>t.stop());return}
+ v.srcObject=stream;await v.play();if(closed)return;
+ const resize=()=>{const box=$('liveBox'),k=Math.min(box.clientWidth/v.videoWidth,box.clientHeight/v.videoHeight);$('cropBox').style.width=v.videoWidth*k+'px';$('cropBox').style.height=v.videoHeight*k+'px'};
+ resize();v.onresize=resize;window.addEventListener('resize',resize);v.onemptied=()=>window.removeEventListener('resize',resize);
+ track=stream.getVideoTracks()[0];caps=track.getCapabilities?.()||{};
+ const modes=caps.focusMode||[],points=!!navigator.mediaDevices.getSupportedConstraints().pointsOfInterest;
+ const manual=$('manual');
+ async function focus(opts){
+ try{await track.applyConstraints({advanced:[opts]});return !opts.focusMode||track.getSettings().focusMode===opts.focusMode}catch{return false}
+ }
+ async function auto(){
+ const ok=modes.includes('continuous')&&await focus({focusMode:'continuous'});
+ note.textContent=(ok?tr("Автофокус. "):tr("Фокусът се управлява от телефона. "))+(points?tr("Докосни обекта за фокус."):tr("Отдръпни се и увеличи кадъра."))
+ }
+ $('af').hidden=!modes.includes('continuous');$('af').onclick=auto;
+ if(modes.includes('manual')&&caps.focusDistance&&caps.focusDistance.max>caps.focusDistance.min){
+ const r=caps.focusDistance;manual.min=r.min;manual.max=r.max;manual.step=r.step||'any';manual.value=track.getSettings().focusDistance??r.min;
+ $('manualRow').hidden=false;manual.onchange=async()=>{note.textContent=await focus({focusMode:'manual',focusDistance:+manual.value})?tr("Ръчен фокус"):tr("Ръчният фокус не е достъпен.")}
+ }
+ await auto();if(closed)return;
+ take.disabled=false;
+ v.onclick=async e=>{
+ const rect=v.getBoundingClientRect(),x=clamp((e.clientX-rect.left)/rect.width,0,1),y=clamp((e.clientY-rect.top)/rect.height,0,1);
+ cx=x;cy=y;
+ ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';ring.hidden=false;clearTimeout(timer);timer=setTimeout(()=>ring.hidden=true,950);
+ let accepted=false;
+ if(points){
+ const opts={pointsOfInterest:[{x,y}]};
+ if(modes.includes('single-shot'))opts.focusMode='single-shot';else if(modes.includes('continuous'))opts.focusMode='continuous';
+ await focus(opts);
+ const pt=track.getSettings().pointsOfInterest?.[0];
+ accepted=pt&&Math.abs(pt.x-x)<.05&&Math.abs(pt.y-y)<.05;
+ }
+ note.textContent=accepted?tr("Зададена е точка за фокус."):tr("Точковият фокус не е потвърден. Увеличи около избраната точка.");
+ };
+ take.onclick=()=>{
+ const {x,y,z}=crop(),w=v.videoWidth,h=v.videoHeight;if(!w||!h)return;
+ const c=canvas(Math.round(w/z),Math.round(h/z));c.getContext('2d').drawImage(v,x*w,y*h,w/z,h/z,0,0,c.width,c.height);
+ draft.photo=compact(c,1600).toDataURL('image/jpeg',.92);draft.info=null;stop();editor()
+ }
+ }catch(e){if(!closed){stop();editor(tr("Няма достъп до задната камера. Провери разрешенията или избери „Системна камера“."))}}
+}
+</script></html>
+
+
+
